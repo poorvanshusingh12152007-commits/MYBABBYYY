@@ -1,0 +1,109 @@
+:root {
+    --baby-pink: #ffe5ec;
+    --hot-pink: #ffb3c1;
+    --red: #ff4d6d;
+    --dark-red: #c9184a;
+}
+
+body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+    font-family: 'Comic Sans MS', 'cursive', sans-serif;
+    background-color: white;
+    background-image: 
+        radial-gradient(var(--hot-pink) 15%, transparent 16%),
+        radial-gradient(var(--red) 15%, transparent 16%);
+    background-position: 0 0, 50px 50px;
+    background-size: 100px 100px;
+}
+
+#heart-container, .mwah-layer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; 
+    z-index: 1;
+}
+
+.floating-heart {
+    position: absolute;
+    color: var(--red);
+    opacity: 0.7;
+    animation: floatUp 5s linear infinite;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(110vh) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+}
+
+.mwah-text {
+    position: absolute;
+    color: white;
+    font-weight: bold;
+    font-size: 0.9rem;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.05);
+    white-space: nowrap;
+}
+
+section {
+    display: none;
+    position: relative;
+    z-index: 10;
+    height: 100vh;
+    width: 100%;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+}
+
+#page1 { display: flex; }
+
+.pink-sheet {
+    background-color: var(--baby-pink);
+    padding: 2.5rem;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    max-width: 650px;
+    border: 3px solid var(--hot-pink);
+    max-height: 85vh;
+    overflow-y: auto;
+    position: relative;
+}
+
+h1 { color: var(--dark-red); line-height: 1.4; margin-bottom: 20px; }
+
+button {
+    margin: 10px;
+    padding: 15px 30px;
+    font-size: 1.1rem;
+    border-radius: 50px;
+    border: none;
+    background-color: var(--red);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover { transform: scale(1.05); background-color: var(--dark-red); }
+
+.letter-text {
+    color: var(--dark-red);
+    font-weight: bold;
+    text-align: left;
+    line-height: 1.6;
+    font-size: 1rem;
+}
+
+#noBtn { position: relative; background-color: #999; }
+
+.pink-sheet::-webkit-scrollbar { width: 8px; }
+.pink-sheet::-webkit-scrollbar-thumb { background: var(--hot-pink); border-radius: 10px; }
